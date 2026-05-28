@@ -1,0 +1,17 @@
+#cloud-config
+
+user:
+  name: cloud
+
+keyboard:
+  layout: fr
+locale: fr_FR.UTF-8
+timezone: Europe/Paris
+
+ssh_genkeytypes: [ed25519]
+ssh_quiet_keygen: true
+
+packages:
+  - micro
+  - tree
+  - less

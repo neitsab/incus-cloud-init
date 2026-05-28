@@ -1,0 +1,7 @@
+#cloud-config
+
+packages:
+  - console-setup
+
+bootcmd:
+  - cloud-init-per once setlocales sed -i '/fr_FR.UTF-8/s/^# //' /etc/locale.gen

@@ -1,0 +1,14 @@
+#cloud-config
+
+packages:
+  - zsh
+  - zsh-completions
+  - zsh-syntax-highlighting
+  - grml-zsh-config
+
+user:
+  shell: /bin/zsh
+
+runcmd:
+  # depends on the default user being named "cloud", adapt to your setup
+  - sudo -u cloud bash -c 'echo "source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" >> $HOME/.zshrc' 

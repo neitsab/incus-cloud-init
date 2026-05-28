@@ -1,0 +1,28 @@
+#cloud-config
+
+packages:
+  - base-devel
+  - git
+
+runcmd:
+  # install yay-bin
+  # depends on the default user being named "cloud", adapt to your setup
+  - sudo -u cloud bash -c '
+      cd /tmp &&
+      git clone https://aur.archlinux.org/yay-bin.git &&
+      cd yay-bin &&
+      makepkg -srci --noconfirm
+    '
+
+write_files:
+  - path: /etc/makepkg.conf.d/local.conf
+    content: |
+      CFLAGS="-march=native -O2 -pipe -fno-plt -fexceptions \
+              -Wp,-D_FORTIFY_SOURCE=3 -Wformat -Werror=format-security \
+              -fstack-clash-protection -fcf-protection \
+              -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer"
+      RUSTFLAGS="-Cforce-frame-pointers=yes -C target-cpu=native"
+      MAKEFLAGS="-j$(nproc)"
+      OPTIONS=(strip docs !libtool !staticlibs emptydirs zipman purge !debug !lto)
+      COMPRESSZST=(zstd -c -T0 --auto-threads=logical -)
+      PKGEXT='.pkg.tar'
